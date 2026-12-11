@@ -1,0 +1,139 @@
+{
+  "name": "stallrow-gateway",
+  "version": "0.1.0",
+  "status": "0.1.0",
+  "tools": [
+    {
+      "name": "stallrow_find",
+      "description": "Find gateway routes for one of four jobs. Free and local.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "string",
+            "enum": [
+              "listing_repair",
+              "monitor",
+              "pre_payment_guard",
+              "research"
+            ]
+          },
+          "query": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "stallrow_preview",
+      "description": "Static sample-safe route shape and limits. Free; no live call.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "route"
+        ],
+        "properties": {
+          "route": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "stallrow_quote",
+      "description": "Unpaid 402 quote. Never signs; the live challenge wins.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "route",
+          "payload"
+        ],
+        "properties": {
+          "route": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "max_atomic": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        }
+      }
+    },
+    {
+      "name": "stallrow_call",
+      "description": "Capped call through an embedding application's buyer executor only. Refuses when none is configured.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "route",
+          "payload"
+        ],
+        "properties": {
+          "route": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "buyer_agent_recipe",
+              "ci_recipe",
+              "marketplace_recipe",
+              "mcp_frontdoor",
+              "preview_audit",
+              "preview_counterparty",
+              "preview_tube_search",
+              "research_recipe",
+              "skill_frontdoor"
+            ]
+          },
+          "total_atomic": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "per_call_atomic": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        }
+      }
+    },
+    {
+      "name": "stallrow_recheck",
+      "description": "One endpoint diff through a configured buyer executor.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "buyer_agent_recipe",
+              "ci_recipe",
+              "marketplace_recipe",
+              "mcp_frontdoor",
+              "preview_audit",
+              "preview_counterparty",
+              "preview_tube_search",
+              "research_recipe",
+              "skill_frontdoor"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

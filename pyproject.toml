@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stallrow-gateway"
+version = "0.1.0"
+description = "One small MCP front door for four Stall Row jobs: research, pre-payment guard, listing repair and monitoring"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Jobfile Studio" }]
+keywords = ["mcp", "x402", "agents", "youtube-search", "monitoring"]
+dependencies = []
+
+[project.scripts]
+stallrow-gateway = "stallrow_gateway.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+Homepage = "https://github.com/QuincyGB/stallrow-gateway"
+Repository = "https://github.com/QuincyGB/stallrow-gateway"

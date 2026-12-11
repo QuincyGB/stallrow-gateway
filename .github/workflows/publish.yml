@@ -1,0 +1,26 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: python -m unittest discover -s tests -v
+      - name: Build stallrow-gateway
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Publish stallrow-gateway
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

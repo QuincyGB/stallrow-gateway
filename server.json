@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Stall Row gateway \u2014 research, pre-payment guard, listing repair, monitoring; unpaid quote",
+  "name": "io.github.QuincyGB/stallrow-gateway",
+  "packages": [
+    {
+      "identifier": "stallrow-gateway",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/QuincyGB/stallrow-gateway"
+  },
+  "title": "Stall Row Gateway",
+  "version": "0.1.0"
+}
