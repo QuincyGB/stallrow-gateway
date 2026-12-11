@@ -1,0 +1,41 @@
+{
+  "name": "stallrow-gateway",
+  "version": "0.1.0",
+  "description": "One small x402 front door for four Stall Row jobs: YouTube research, pre-payment guard, listing repair and monitoring. Free preview, unpaid quote, hard caps, no signer.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/gateway.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "x402",
+    "agents",
+    "mcp",
+    "youtube-search",
+    "transcript",
+    "monitoring",
+    "payments"
+  ],
+  "license": "MIT",
+  "author": "Jobfile Studio",
+  "homepage": "https://github.com/QuincyGB/stallrow-gateway",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuincyGB/stallrow-gateway.git",
+    "directory": "js"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

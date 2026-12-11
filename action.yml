@@ -1,0 +1,78 @@
+name: "StallRow x402 CI guard"
+description: >-
+  Unpaid pre-payment guard and listing check for one x402 endpoint.
+  Reads the live 402, fails CI on price, payTo, asset, network or scheme
+  drift and on missing listing metadata. No key, no signer, nothing paid.
+author: "Jobfile Studio"
+branding:
+  icon: "shield"
+  color: "yellow"
+inputs:
+  endpoint-url:
+    description: "The x402 endpoint to check (https)."
+    required: true
+  method:
+    description: "HTTP method for the unpaid request."
+    default: "POST"
+  request-json:
+    description: "JSON body for the unpaid request. Sample values only, never secrets."
+    default: "{}"
+  network:
+    description: "Pinned CAIP-2 network."
+    default: "eip155:8453"
+  scheme:
+    description: "Pinned x402 scheme."
+    default: "exact"
+  pay-to:
+    description: "Pinned payTo. Strongly recommended; a warning is raised without it."
+    default: ""
+  asset:
+    description: "Pinned asset contract."
+    default: ""
+  expected-amount-atomic:
+    description: "Exact pinned amount in atomic units. Price drift fails the build."
+    default: ""
+  max-amount-atomic:
+    description: "Hard cap in atomic units."
+    default: ""
+  require-listing-metadata:
+    description: "Fail (rather than warn) on missing resource url, description or mimeType."
+    default: "true"
+  fail-on-warnings:
+    description: "Treat every warning as a failure."
+    default: "false"
+  report-path:
+    description: "Where to write the JSON report."
+    default: "x402-ci-guard-report.json"
+outputs:
+  verdict:
+    description: "PASS or FAIL."
+    value: ${{ steps.guard.outputs.verdict }}
+  amount-atomic:
+    description: "Amount in the live challenge, atomic units."
+    value: ${{ steps.guard.outputs.amount-atomic }}
+  pay-to:
+    description: "payTo in the live challenge."
+    value: ${{ steps.guard.outputs.pay-to }}
+  report-path:
+    description: "JSON report path."
+    value: ${{ steps.guard.outputs.report-path }}
+runs:
+  using: "composite"
+  steps:
+    - id: guard
+      shell: bash
+      env:
+        STALLROW_ENDPOINT_URL: ${{ inputs.endpoint-url }}
+        STALLROW_METHOD: ${{ inputs.method }}
+        STALLROW_REQUEST_JSON: ${{ inputs.request-json }}
+        STALLROW_NETWORK: ${{ inputs.network }}
+        STALLROW_SCHEME: ${{ inputs.scheme }}
+        STALLROW_PAY_TO: ${{ inputs.pay-to }}
+        STALLROW_ASSET: ${{ inputs.asset }}
+        STALLROW_EXPECTED_AMOUNT: ${{ inputs.expected-amount-atomic }}
+        STALLROW_MAX_AMOUNT: ${{ inputs.max-amount-atomic }}
+        STALLROW_REQUIRE_LISTING: ${{ inputs.require-listing-metadata }}
+        STALLROW_FAIL_ON_WARNINGS: ${{ inputs.fail-on-warnings }}
+        STALLROW_REPORT_PATH: ${{ inputs.report-path }}
+      run: python3 "$GITHUB_ACTION_PATH/scripts/x402_ci_guard.py"

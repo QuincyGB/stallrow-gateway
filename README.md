@@ -58,6 +58,35 @@ penetration test, safety/uptime/rights/compliance guarantee. A flag
 no-match is only as broad as dated sources in the live response.
 UNCHANGED, no-match and FINDINGS are answers.
 
+## Also in this repo
+
+- **GitHub Action - unpaid CI guard.** One unpaid request to any x402
+  endpoint; fails the build on price, payTo, asset, network or scheme
+  drift and on missing listing metadata. No key in CI, nothing paid. The
+  deeper paid guard and listing-grade routes are named in the report, not
+  run.
+
+  ```yaml
+  - uses: QuincyGB/stallrow-gateway@v0.1.0
+    with:
+      endpoint-url: "https://your-service.example.com/v1/endpoint"
+      request-json: '{"query": "sample"}'
+      pay-to: "0xYourVerifiedPayTo"
+      expected-amount-atomic: "5000"
+      max-amount-atomic: "100000"
+  ```
+
+- **JavaScript client** (`js/`, no dependencies, Node >= 18): the same
+  find, preview, unpaid quote, capped executor-delegated calls and stop
+  rules. npm publication is pending the owner's registry sign-in; until
+  then install from this repo.
+- **Agent skills** (`skills/`): `stallrow-youtube-research` and
+  `stallrow-gateway`. Install with `gh skill install QuincyGB/stallrow-gateway`
+  or `npx skills add QuincyGB/stallrow-gateway`.
+- **Framework kits** (`examples/integrations/`): LangChain, CrewAI and
+  LlamaIndex adapters over one shared core. Free tools by default; the
+  paid tool appears only when you inject your own verified executor.
+
 ## Licence
 
 MIT. The client is open; paid calls are settled directly with the

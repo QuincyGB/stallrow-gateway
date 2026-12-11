@@ -1,6 +1,7 @@
 ---
 name: stallrow-gateway
 description: Four Stall Row jobs for agents - YouTube research, pre-payment x402 guard, listing repair, and change monitoring - with free preview, unpaid quote, hard caps and stop rules.
+license: MIT
 ---
 
 # Stall Row gateway

@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - name: Python tests (mock/unpaid)
+        run: python -m unittest discover -s tests -v
+      - name: JavaScript tests (mock/unpaid)
+        run: node --test js/test/gateway.test.js
+      - name: "Self-test the action against a live unpaid 402"
+        uses: ./
+        with:
+          endpoint-url: "https://stall-row.verdictrow.com/v1/tube-search"
+          request-json: '{"query": "x402 tutorial", "max_results": 5}'
+          pay-to: "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+          asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          expected-amount-atomic: "5000"
+          max-amount-atomic: "100000"
