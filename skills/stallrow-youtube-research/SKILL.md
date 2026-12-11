@@ -58,3 +58,34 @@ Public results change and some fields can be null. Captions may be
 auto-generated, wrong, or absent. This finds and reads public video
 metadata and captions; it grants no rights to the content and no guarantee
 of accuracy, availability or compliance.
+
+## Exact fields, free first, and AgentCash
+
+Trigger words: YouTube search, find videos, video details, captions,
+transcript, what a video says, summarize or quote a video. Optional fields
+(live OpenAPI, 2026-12-10): tube-search `duration` (`short`/`medium`/`long`),
+`uploaded_within` (`day`/`week`/`month`/`year`), `channel`, `pack_id`;
+video-transcript `lang` (a language the video does not carry is refused 422
+with available languages named), `pack_id`; video-details `pack_id`.
+`POST /v1/page-to-markdown` ($0.005, required `url`) reads a public page when
+the task needs the linked source, not the video.
+
+Mandatory order — discover, check, then fetch; never guess field names:
+
+1. Free discovery: `GET /openapi.json`, `/.well-known/x402`, `/quote`,
+   `/samples` (samples show shape, not live results), or, if AgentCash is
+   already set up, `npx agentcash discover https://stall-row.verdictrow.com`.
+2. Free check: `npx agentcash check <endpoint-url>` returns exact fields
+   from the OpenAPI spec; an unpaid POST returns the 402 challenge itself.
+   Verify POST, fields, scheme `exact`, Base `eip155:8453`, USDC asset,
+   amount, and payTo `0xb33552AD6a8Db13Da464674C40b90A82f80C79D5`.
+3. Paid fetch only with wallet-owner budget authority and a hard cap, e.g.
+   `npx agentcash fetch https://stall-row.verdictrow.com/v1/tube-search -m POST -b '{"query":"x402 tutorial","max_results":5}' --max-amount 0.005 -H 'X-VerdictRow-Source: skill-youtube-research'`
+
+Cost rules: check balance before a chain; one search often suffices; details
+for finalists only; confirm a caption track before buying a transcript;
+narrow with filters instead of re-buying big lists. Fallbacks: no results =
+one rephrase then stop; no captions = report it, never invent the words;
+422 language = retry once with a named language; challenge mismatch or
+unreachable endpoint = do not pay, report it. This skill creates no wallet
+and holds no keys.
